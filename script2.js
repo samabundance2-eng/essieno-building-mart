@@ -1,0 +1,1 @@
+window.IMAGES={"paint":"assets/file05.svg","rain":"assets/file06.svg","tiles": "assets/file07.webp", "paint": "assets/file08.webp", "rain": "assets/file09.webp", "decor": "assets/file10.webp", "increte": "assets/file11.webp"}

@@ -1,0 +1,2 @@
+
+(()=>{const b=document.getElementById('menu-toggle'),n=document.getElementById('site-menu');function close(){n.hidden=true;b.setAttribute('aria-expanded','false')}b.onclick=()=>{n.hidden=!n.hidden;b.setAttribute('aria-expanded',String(!n.hidden))};n.onclick=e=>{if(e.target.closest('a'))close()};document.addEventListener('click',e=>{if(!e.target.closest('header'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();b.focus()}})})();

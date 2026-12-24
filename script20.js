@@ -1,0 +1,1 @@
+(()=>{const a=document.querySelector('.hero .facts');if(a)new IntersectionObserver(e=>document.body.classList.toggle('hero-visible',e[0].isIntersecting)).observe(a)})();

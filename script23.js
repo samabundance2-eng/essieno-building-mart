@@ -1,0 +1,1 @@
+(()=>{const c=document.querySelector('#chips'),s=document.querySelector('#start-assistant-tour');if(c&&s)c.prepend(s)})();
