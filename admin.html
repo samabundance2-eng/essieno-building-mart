@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Essieno admin</title>
+<style>
+:root{color-scheme:light;--bg:#faf6ef;--card:#fffaf2;--ink:#302219;--mut:#645044;--line:#65452e30;--side:#1c1410;--gold:#c99b51;--acc:#755034}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1c1410;--card:#2a1f18;--ink:#f4eadc;--mut:#c6b3a0;--line:#e3be8430;--side:#120c09;--acc:#dfb673}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+nav{background:var(--side);padding:10px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;border-bottom:3px solid var(--gold)}
+nav button{background:none;color:#f4eadc;border:0;border-radius:20px;padding:8px 14px}nav [aria-current]{background:var(--gold);color:#1c1410;font-weight:700}
+main{max-width:960px;margin:auto;padding:18px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+input,textarea,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto}
+.btn{background:var(--gold);color:#1c1410;border:0;border-radius:6px;padding:10px 16px;font-weight:700}
+.link{background:none;border:0;color:var(--acc);text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;display:grid;gap:8px;align-content:start}
+.card strong{font-size:28px}.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs div{text-align:center}.thumbs img{width:70px;height:70px;object-fit:cover;border-radius:6px;display:block}
+#msg{position:fixed;bottom:14px;right:14px;left:14px;max-width:420px;margin-left:auto;background:var(--side);color:#fff;padding:12px;border-radius:8px}#msg:empty{display:none}
+.drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:12px;padding:18px;background:var(--bg);cursor:pointer}
+.drop svg{width:34px;height:34px;fill:none;stroke:var(--acc);stroke-width:1.8}.drop b,.drop small{display:block}.drop small{color:var(--mut)}
+.drop.over,.drop:hover,.drop:focus-within{background:#c99b5130;border-style:solid}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs div:first-child img{border:3px solid var(--gold)}
+.hero{background:linear-gradient(120deg,#1c1410,#755034);color:#fff8e8;border-radius:16px;padding:22px;margin-bottom:16px}.hero h2{margin:4px 0;font-size:28px}
+.stat{text-align:left;color:inherit;border-top:4px solid var(--gold)}.stat:hover{border-color:var(--gold)}main>.grid{margin-bottom:6px}
+.meter{height:8px;background:var(--line);border-radius:4px}.meter i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.line small{color:var(--mut)}h3{margin:0}
+.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.login{max-width:360px;margin:8vh auto;border-top:5px solid var(--gold);padding:24px}.login h1{margin:0}
+</style></head><body>
+<nav></nav><main></main><div id="msg" role="status"></div>
+<script src="script2.js"></script><script src="script3.js"></script><script src="script4.js"></script><script src="admin-data.js"></script>
+<script>
+// SETUP: paste your Supabase Project URL and publishable (anon) key. Never the secret or service_role key.
+const SUPABASE_URL='PASTE_PROJECT_URL';
+const SUPABASE_KEY='PASTE_PUBLISHABLE_KEY';
+const ADMIN_EMAIL='essieno29@gmail.com';
+const REPO='https://api.github.com/repos/samabundance2-eng/essieno-building-mart/contents/';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+let P=structuredClone(window.SITE?.products||[]),E=load('ebm-enquiries',[]),token='',user='',view='Dashboard',dirty=false;
+const say=m=>$('#msg').textContent=m;
+const keep=()=>{try{localStorage.setItem('ebm-enquiries',JSON.stringify(E))}catch{say('This browser could not save the enquiry.')}};
+const src=p=>p.images?.[0]||p.image||window.IMAGES?.[p.id]||`assets/${p.id}.webp`;
+const pics=p=>p.images||[src(p)];
+const cats=()=>[...new Set(P.map(p=>p.category||'Uncategorised'))];
+async function gh(path,body){
+ const r=await fetch(REPO+path,{method:body?'PUT':'GET',cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+ if(r.status==404&&!body)return null;
+ if(!r.ok)throw Error((await r.json()).message);
+ return r.json();
+}
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function put(path,content){const old=await gh(path);await gh(path,{message:'Admin update: '+path,content,sha:old?.sha})}
+async function shrink(file){
+ const im=await createImageBitmap(file),k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');
+ c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',.82);
+}
+async function publish(){
+ if(!token){view='Settings';render();return say('Paste your GitHub token first.')}
+ try{
+  say('Uploading. Keep this page open.');
+  let n=0;
+  for(const p of P)for(let i=0;i<(p.images||[]).length;i++){
+   const u=p.images[i];if(!u.startsWith('data:'))continue;
+   const path=`uploads/${p.id}-${Date.now()}-${n++}.jpg`;await put(path,u.split(',')[1]);p.images[i]=path;
+  }
+  P.forEach(p=>{if(p.images?.length)p.image=p.images[0]});
+  const gallery=`document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;const p=window.SITE.products.find(p=>p.id===b.dataset.view);setTimeout(()=>{const d=document.querySelector('dialog[open]');if(!d)return;d.querySelector('.more-pics')?.remove();const w=document.createElement('div');w.className='more-pics';w.style.cssText='display:flex;gap:8px;overflow-x:auto;padding:12px';(p?.images||[]).slice(1).forEach(s=>{const i=new Image();i.src=s;i.alt=p.name;i.style.height='110px';w.append(i)});d.append(w)},50)});`;
+  await put('admin-data.js',b64(`window.SITE.products=${JSON.stringify(P,null,1)};\n${gallery}\n`));
+  const f=await gh('index.html'),html=unb64(f.content);
+  if(!html.includes('admin-data.js')){
+   const out=html.replace(/<script[^>]*src=["']?script5\.js/,m=>'<script src="admin-data.js"><\/script>\n'+m);
+   if(out==html)throw Error('Could not find script5.js in index.html');
+   await gh('index.html',{message:'Load admin data',content:b64(out),sha:f.sha});
+  }
+  dirty=false;say('Published. GitHub Pages may take a few minutes to update.');render();
+ }catch(err){say('Publish failed: '+err.message)}
+}
+const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
+const views={
+ Dashboard:()=>{
+  const shown=P.filter(p=>p.show!==false),fresh=E.filter(e=>e.status=='New').length;
+  const todo=P.filter(p=>p.show===false||!p.short||!(p.images||p.image||window.IMAGES?.[p.id]));
+  return `<div class="hero"><small>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</small><h2>${greet()}, Abundance</h2><p>${fresh?`${fresh} new enquir${fresh>1?'ies need':'y needs'} a reply.`:'No new enquiries waiting.'}</p><button class="btn" data-new data-v="Products">Add product</button> <button class="btn" data-v="Customers">Add enquiry</button></div>
+  <div class="grid stats">${[['New enquiries',fresh,'Customers'],['Products on website',shown.length,'Products'],['Hidden products',P.length-shown.length,'Products'],['Categories',cats().length,'Categories']].map(([l,n,v])=>`<button class="card stat" data-v="${v}"><strong>${n}</strong>${l}</button>`).join('')}</div>
+  <div class="grid"><div class="card"><h3>Products by category</h3>${cats().map(c=>{const n=P.filter(p=>(p.category||'Uncategorised')==c).length;return `<div>${esc(c)} (${n})<div class="meter"><i style="width:${n/P.length*100}%"></i></div></div>`}).join('')}</div>
+  <div class="card"><h3>Needs attention</h3>${todo.slice(0,5).map(p=>`<div class="line">${esc(p.name)}<small>${p.show===false?'Hidden':!p.short?'No description':'No photo'}</small></div>`).join('')||'Every product is complete.'}</div>
+  <div class="card"><h3>Recent enquiries</h3>${E.slice(0,4).map(e=>`<div class="line">${esc(e.name)}<small>${esc(e.status)}</small></div>`).join('')||'None yet. Add one when a customer asks.'}</div></div>`},
+ Products:()=>`<p><button class="btn" data-new>Add product</button></p><div class="grid">${P.map((p,i)=>`<div class="card" data-i="${i}">
+ <label>Name<input data-k="name" value="${esc(p.name)}"></label><label>Category<input data-k="category" value="${esc(p.category)}"></label>
+ <label>Short description<input data-k="short" value="${esc(p.short)}"></label><label>Full description<textarea data-k="long" rows="3">${esc(p.long)}</textarea></label>
+ <div class="thumbs">${pics(p).map((u,j)=>`<div><img src="${esc(u)}" alt=""><button class="link" data-rm="${j}">Remove</button></div>`).join('')}</div>
+ <label class="drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Add photos</b><small>Tap to choose, or drag them here. The first is the main photo.</small><input type="file" accept="image/*" multiple data-files></label>
+ <label><input type="checkbox" data-show ${p.show===false?'':'checked'}> Show on website</label><button class="link" data-del>Delete product</button></div>`).join('')}</div>`,
+ Categories:()=>cats().map(c=>`<div class="card"><b>${esc(c)}</b>${P.filter(p=>(p.category||'Uncategorised')==c).map(p=>esc(p.name)).join(', ')}</div>`).join('')+'<p>To move a product, change its category under Products.</p>',
+ Customers:()=>`<form class="card"><input name="name" placeholder="Customer name" required><input name="phone" placeholder="Phone, e.g. 2348012345678" required><textarea name="msg" placeholder="What they asked for" required></textarea><button class="btn">Add enquiry</button></form>${E.map((e,i)=>`<div class="card" data-e="${i}"><b>${esc(e.name)}</b>${esc(e.msg)}<a class="link" href="https://wa.me/${esc(e.phone.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp ${esc(e.phone)}</a><select aria-label="Status">${['New','Contacted','Closed'].map(s=>`<option ${s==e.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')}`,
+ Settings:()=>`<div class="card"><label>GitHub token<input type="password" id="tok" value="${esc(token)}"></label><p>Use a fine-grained token for this repository only, with Contents set to Read and write. It stays on this device until you log out. Never put it in your website files.</p></div>`
+};
+function render(){
+ if(!user){$('nav').hidden=true;$('main').innerHTML=`<form class="card login" id="login"><h1>Essieno admin</h1><p>Sign in to manage your website.</p><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn">Log in</button><button type="button" class="link" data-reset>Forgot password?</button></form>`;return}
+ $('nav').hidden=false;
+ $('nav').innerHTML=Object.keys(views).map(v=>`<button data-v="${v}" ${v==view?'aria-current="page"':''}>${v}</button>`).join('')+'<button data-pub>Publish changes</button><button data-out>Log out</button>';
+ $('main').innerHTML=(view=='Dashboard'?'':`<h1>${view}</h1>`)+views[view]();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if('out'in b.dataset){if(dirty&&!confirm('Log out and lose unpublished changes?'))return;dirty=false;store('remove');try{sessionStorage.removeItem('ebm-user')}catch{}return location.reload()}
+ if('reset'in b.dataset)return reset();const d=b.dataset,i=b.closest('[data-i]')?.dataset.i;
+ if(d.v&&!('new'in d))view=d.v;else if('pub'in d)return publish();
+ else if('new'in d){view='Products';P.unshift({id:'p'+Date.now(),name:'New product',short:'',long:'',images:[],show:false});dirty=true}
+ else if(d.rm){P[i].images=pics(P[i]).filter((_,j)=>j!=d.rm);if(!P[i].images.length)delete P[i].image;dirty=true}
+ else if('del'in d){if(!confirm('Delete this product?'))return;P.splice(i,1);dirty=true}
+ else return;render()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='tok'){token=t.value.trim();store('set',token)}if(t.dataset.k){P[t.closest('[data-i]').dataset.i][t.dataset.k]=t.value;dirty=true}});
+document.addEventListener('change',async e=>{const t=e.target,i=t.closest('[data-i]')?.dataset.i,n=t.closest('[data-e]')?.dataset.e;
+ if(n!=null){E[n].status=t.value;keep()}
+ else if('show'in t.dataset){P[i].show=t.checked;dirty=true}
+ else if('files'in t.dataset){const p=P[i];try{const added=await Promise.all([...t.files].map(shrink));p.images=[...pics(p).filter(u=>p.images||p.image||window.IMAGES?.[p.id]),...added];dirty=true;render()}catch{say('One of those files could not be read as a photo.')}}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='login')return login(new FormData(e.target));E.unshift({...Object.fromEntries(new FormData(e.target)),status:'New'});keep();render()});
+for(const type of ['dragover','dragleave','drop'])document.addEventListener(type,e=>{if(!e.dataTransfer?.types.includes('Files'))return;e.preventDefault();const z=e.target.closest?.('.drop');if(!z)return;z.classList.toggle('over',type=='dragover');if(type=='drop'){const i=z.querySelector('input');i.files=e.dataTransfer.files;i.dispatchEvent(new Event('change',{bubbles:true}))}});
+addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
+function store(a,v){try{if(a=='get')return localStorage.getItem('ebm-token')||'';a=='set'?localStorage.setItem('ebm-token',v):localStorage.removeItem('ebm-token')}catch{return ''}}
+async function auth(path,body,method='POST',jwt){
+ if(SUPABASE_URL.startsWith('PASTE')||SUPABASE_KEY.startsWith('PASTE'))throw Error('Add your Supabase URL and key to admin.html first.');
+ const r=await fetch(SUPABASE_URL.replace(/\/+$/,'')+'/auth/v1/'+path,{method,headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,...(jwt&&{Authorization:'Bearer '+jwt})},body:JSON.stringify(body)});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error_description||d.msg||d.message||'Request failed');return d;
+}
+function enter(email){user=email;token=store('get');say('');render()}
+async function login(f){
+ try{const d=await auth('token?grant_type=password',{email:f.get('email'),password:f.get('password')});
+  if(d.user.email.toLowerCase()!=ADMIN_EMAIL.toLowerCase())throw Error('This account is not an admin.');
+  try{sessionStorage.setItem('ebm-user',d.user.email)}catch{}enter(d.user.email)
+ }catch(e){say(e.message=='Invalid login credentials'?'Wrong email or password.':e.message)}
+}
+async function reset(){try{await auth('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:ADMIN_EMAIL});say('Password reset email sent to the admin address.')}catch(e){say(e.message)}}
+// Arriving from the reset email: choose a new password.
+async function recover(){
+ const h=new URLSearchParams(location.hash.slice(1));if(h.get('type')!='recovery')return;
+ history.replaceState(null,'',location.pathname);
+ const password=prompt('Type your new password');if(!password)return;
+ try{await auth('user',{password},'PUT',h.get('access_token'));say('Password changed. Log in with the new one.')}catch(e){say(e.message)}
+}
+recover();
+try{user=sessionStorage.getItem('ebm-user')||''}catch{}
+user?enter(user):render();
+</script></body></html>
