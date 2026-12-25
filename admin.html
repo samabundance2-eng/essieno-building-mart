@@ -32,9 +32,9 @@ input[type=checkbox]{width:auto}
 <script src="script2.js"></script><script src="script3.js"></script><script src="script4.js"></script><script src="admin-data.js"></script>
 <script>
 // SETUP: paste your Supabase Project URL and publishable (anon) key. Never the secret or service_role key.
-const SUPABASE_URL='PASTE_PROJECT_URL';
-const SUPABASE_KEY='PASTE_PUBLISHABLE_KEY';
-const ADMIN_EMAIL='essieno29@gmail.com';
+const SUPABASE_URL='https://icbjzjglbtrqeropqouz.supabase.co';
+const SUPABASE_KEY='sb_publishable_4w-c687xBtXgSyR-unbPiw_aBjgaF1v';
+const ADMIN_EMAILS=['essieno29@gmail.com','samabundance2@gmail.com']; // lowercase
 const REPO='https://api.github.com/repos/samabundance2-eng/essieno-building-mart/contents/';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
@@ -130,11 +130,11 @@ async function auth(path,body,method='POST',jwt){
 function enter(email){user=email;token=store('get');say('');render()}
 async function login(f){
  try{const d=await auth('token?grant_type=password',{email:f.get('email'),password:f.get('password')});
-  if(d.user.email.toLowerCase()!=ADMIN_EMAIL.toLowerCase())throw Error('This account is not an admin.');
+  if(!ADMIN_EMAILS.includes(d.user.email.toLowerCase()))throw Error('This account is not an admin.');
   try{sessionStorage.setItem('ebm-user',d.user.email)}catch{}enter(d.user.email)
  }catch(e){say(e.message=='Invalid login credentials'?'Wrong email or password.':e.message)}
 }
-async function reset(){try{await auth('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email:ADMIN_EMAIL});say('Password reset email sent to the admin address.')}catch(e){say(e.message)}}
+async function reset(){const email=document.querySelector('[name=email]').value.trim().toLowerCase();if(!ADMIN_EMAILS.includes(email))return say('Type your admin email first.');try{await auth('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email});say('Password reset email sent.')}catch(e){say(e.message)}}
 // Arriving from the reset email: choose a new password.
 async function recover(){
  const h=new URLSearchParams(location.hash.slice(1));if(h.get('type')!='recovery')return;
