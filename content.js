@@ -65,13 +65,6 @@ window.CONTENT = /*DATA*/{
    "show": true
   },
   {
-   "id": "p4",
-   "title": "Decorative flooring",
-   "description": "Patterned outdoor paving and concrete finishes.",
-   "image": "projects/flooring.jpg",
-   "show": true
-  },
-  {
    "id": "p5",
    "title": "Building materials",
    "description": "Materials for construction and renovation.",
