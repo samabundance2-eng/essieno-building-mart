@@ -36,7 +36,7 @@ window.CONTENT = /*DATA*/{
    "name": "Rainwater collectors",
    "short": "Gutters, outlets and rainwater drainage enquiries.",
    "long": "Gutters and collectors that carry rain away. Send us your roof edge lengths.",
-   "image": "assets/file13.jpg",
+   "image": "uploads/service-1798428570618.jpg",
    "show": true
   },
   {
