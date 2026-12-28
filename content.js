@@ -46,6 +46,14 @@ window.CONTENT = /*DATA*/{
    "long": "A decorative concrete finish for compounds, walkways and drives.",
    "image": "projects/flooring.jpg",
    "show": true
+  },
+  {
+   "name": "Interior Finishes",
+   "short": "completed interior finishes",
+   "long": "Interior Finishes\nThe finishing stage is what turns a building into a place you're happy to live or work in. Our team takes your space from bare walls and floors to a clean, polished result, with plastering, skimming, painting, floor and wall tiling, ceiling installation and custom joinery such as doors, cabinets and built-in wardrobes.\n\nWe work on new builds and renovations, for both homes and commercial properties. We help you choose materials, colours and styles that suit your taste and budget, then carry out the work with close attention to detail and leave the site clean and ready to use.",
+   "image": "uploads/service-1798428290214.jpg",
+   "show": true,
+   "id": "service-my6prrsr"
   }
  ],
  "projects": [
