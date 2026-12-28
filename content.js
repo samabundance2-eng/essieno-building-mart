@@ -58,13 +58,6 @@ window.CONTENT = /*DATA*/{
  ],
  "projects": [
   {
-   "id": "p3",
-   "title": "Rainwater collection",
-   "description": "Gutters and rainwater drainage.",
-   "image": "uploads/project-1798428459884.jpg",
-   "show": true
-  },
-  {
    "id": "p1",
    "title": "Roofing inspiration",
    "description": "Stone-coated roofing and roof finishes.",
