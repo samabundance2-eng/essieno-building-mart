@@ -64,15 +64,7 @@ window.CONTENT = /*DATA*/{
    "id": "service-my6q4v5f"
   }
  ],
- "projects": [
-  {
-   "id": "p5",
-   "title": "Building materials",
-   "description": "Materials for construction and renovation.",
-   "image": "projects/materials.jpg",
-   "show": true
-  }
- ]
+ "projects": []
 }/*END*/;
 (()=>{
  const c=window.CONTENT,S=window.SITE;
