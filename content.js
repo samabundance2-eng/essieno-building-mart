@@ -61,7 +61,7 @@ window.CONTENT = /*DATA*/{
    "id": "p3",
    "title": "Rainwater collection",
    "description": "Gutters and rainwater drainage.",
-   "image": "uploads/project-1798427937124.jpg",
+   "image": "uploads/project-1798428459884.jpg",
    "show": true
   },
   {
