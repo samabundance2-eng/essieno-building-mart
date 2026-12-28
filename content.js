@@ -58,13 +58,6 @@ window.CONTENT = /*DATA*/{
  ],
  "projects": [
   {
-   "id": "p2",
-   "title": "Interior finishes",
-   "description": "Paint colours and interior wall finishes.",
-   "image": "projects/painting.jpg",
-   "show": true
-  },
-  {
    "id": "p5",
    "title": "Building materials",
    "description": "Materials for construction and renovation.",
