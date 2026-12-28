@@ -54,6 +54,14 @@ window.CONTENT = /*DATA*/{
    "image": "uploads/service-1798428290214.jpg",
    "show": true,
    "id": "service-my6prrsr"
+  },
+  {
+   "name": "Building Materials Supply",
+   "short": "Building Materials Supply\n Quality concrete, bricks, blocks, timber, steel pipes and roofing sheets for projects of any size.",
+   "long": "We supply the core materials needed to take a building from foundation to roof: ready-mixed concrete, clay bricks, hollow concrete blocks, timber, steel pipes and hollow sections, and roofing sheets.\n\nOur materials suit homes, commercial buildings, renovations and repairs. Tell us what you're building and we'll help you choose suitable products and estimate the quantities, so you can limit waste and avoid running short.\n\nContact us with your material list or project plans to request a service",
+   "image": "uploads/service-1798428900844.jpg",
+   "show": true,
+   "id": "service-my6q4v5f"
   }
  ],
  "projects": [
