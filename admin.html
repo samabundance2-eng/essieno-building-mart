@@ -1,148 +1,511 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
 <title>Essieno admin</title>
+<link rel="icon" href="assets/file01.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#faf6ef;--card:#fffaf2;--ink:#302219;--mut:#645044;--line:#65452e30;--side:#1c1410;--gold:#c99b51;--acc:#755034}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1c1410;--card:#2a1f18;--ink:#f4eadc;--mut:#c6b3a0;--line:#e3be8430;--side:#120c09;--acc:#dfb673}}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-nav{background:var(--side);padding:10px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;border-bottom:3px solid var(--gold)}
-nav button{background:none;color:#f4eadc;border:0;border-radius:20px;padding:8px 14px}nav [aria-current]{background:var(--gold);color:#1c1410;font-weight:700}
-main{max-width:960px;margin:auto;padding:18px}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-input,textarea,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-input[type=checkbox]{width:auto}
-.btn{background:var(--gold);color:#1c1410;border:0;border-radius:6px;padding:10px 16px;font-weight:700}
-.link{background:none;border:0;color:var(--acc);text-decoration:underline}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;display:grid;gap:8px;align-content:start}
-.card strong{font-size:28px}.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs div{text-align:center}.thumbs img{width:70px;height:70px;object-fit:cover;border-radius:6px;display:block}
-#msg{position:fixed;bottom:14px;right:14px;left:14px;max-width:420px;margin-left:auto;background:var(--side);color:#fff;padding:12px;border-radius:8px}#msg:empty{display:none}
-.drop{display:block;text-align:center;border:2px dashed var(--gold);border-radius:12px;padding:18px;background:var(--bg);cursor:pointer}
-.drop svg{width:34px;height:34px;fill:none;stroke:var(--acc);stroke-width:1.8}.drop b,.drop small{display:block}.drop small{color:var(--mut)}
-.drop.over,.drop:hover,.drop:focus-within{background:#c99b5130;border-style:solid}.drop input{position:absolute;opacity:0;width:1px;height:1px}
-.thumbs div:first-child img{border:3px solid var(--gold)}
-.hero{background:linear-gradient(120deg,#1c1410,#755034);color:#fff8e8;border-radius:16px;padding:22px;margin-bottom:16px}.hero h2{margin:4px 0;font-size:28px}
-.stat{text-align:left;color:inherit;border-top:4px solid var(--gold)}.stat:hover{border-color:var(--gold)}main>.grid{margin-bottom:6px}
-.meter{height:8px;background:var(--line);border-radius:4px}.meter i{display:block;height:100%;background:var(--gold);border-radius:4px}
-.line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.line small{color:var(--mut)}h3{margin:0}
-.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
-.login{max-width:360px;margin:8vh auto;border-top:5px solid var(--gold);padding:24px}.login h1{margin:0}
-</style></head><body>
-<nav></nav><main></main><div id="msg" role="status"></div>
-<script src="script2.js"></script><script src="script3.js"></script><script src="script4.js"></script><script src="admin-data.js"></script>
+:root{--bg:#f6f1e9;--card:#fffdf9;--ink:#2a1c13;--mut:#6d5a4c;--line:#e6dacb;--side:#22160f;--gold:#d3a24e;--acc:#7a4f30;--bad:#a9362a;--ok:#2f6b45;--soft:#f3e7d3;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#17100c;--card:#231913;--ink:#f5ebdd;--mut:#bfab98;--line:#3b2c21;--side:#0f0a07;--acc:#e5ba72;--bad:#ff9a8c;--ok:#8fd3a6;--soft:#32241a;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.55 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.2;margin:0}
+h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}
+a{color:var(--acc)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:grid;gap:6px;font-weight:600;font-size:13.5px}
+input[type=text],input[type=email],input[type=password],input[type=tel],textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:400;font-size:16px}
+textarea{resize:vertical}
+.hint{font-weight:400;color:var(--mut);font-size:13px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--gold);color:#22160f;border:1px solid var(--gold);border-radius:10px;padding:11px 18px;font-weight:700;text-decoration:none;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--line)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.back{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 12px;font-weight:600;text-decoration:none;color:var(--ink);min-height:40px}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--acc);text-decoration:underline;font-weight:600}
+.err{color:var(--bad);font-weight:600;margin:0}
+.ok{color:var(--ok);font-weight:600}
+/* sign-in screens */
+.auth{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr}
+.auth-art{background:linear-gradient(180deg,#1c120b33,#1c120bee),url(assets/file04.jpg) center/cover,#22160f;color:#fff6e6;padding:40px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.auth-art h2{font-size:34px;max-width:14ch}
+.auth-art p{margin:0;color:#f0d6a8}
+.auth-side{display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 18px 28px;gap:18px}
+.auth-side>.back{align-self:flex-start}
+.auth-box{width:100%;max-width:380px;margin:auto;display:grid;gap:14px}
+.auth-box img{width:64px;height:64px;object-fit:contain}
+.pw{position:relative}
+.pw input{padding-right:72px!important}
+.pw button{position:absolute;right:6px;bottom:6px;background:none;border:0;font-weight:600;color:var(--acc);padding:6px 10px}
+.locked{background:var(--soft);border-radius:12px;padding:14px;display:grid;gap:4px}
+.locked b{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;font-variant-numeric:tabular-nums}
+/* app */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:var(--side);color:#f5ebdd;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand b{font-family:'Space Grotesk',Inter,sans-serif;display:block;letter-spacing:.04em}
+.brand small{color:var(--gold)}
+.side a.nav,.side button.nav{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:10px;text-decoration:none;color:#e8dacb;background:none;border:0;text-align:left;font-weight:500}
+.side .nav[aria-current]{background:var(--gold);color:#22160f;font-weight:700}
+.side svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side .end{margin-top:auto}
+main{padding:22px clamp(16px,4vw,40px) 90px;max-width:1040px;width:100%;min-width:0}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.head{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.head p{margin:4px 0 0;color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;margin-bottom:16px}
+.warn{border-color:var(--gold);background:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);display:grid;gap:4px}
+.tile b{font-family:'Space Grotesk',Inter,sans-serif;font-size:34px;line-height:1.1}
+.tile span{color:var(--mut)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.item>img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.item .body{padding:14px;display:grid;gap:8px;flex:1;align-content:start}
+.item p{margin:0;color:var(--mut);font-size:14px}
+.badge{justify-self:start;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item .row{margin-top:auto;padding:0 14px 14px}
+.item .row .btn{padding:7px 12px;min-height:38px;font-weight:600}
+.drop{display:grid;place-items:center;text-align:center;gap:4px;border:2px dashed var(--gold);border-radius:14px;padding:18px;cursor:pointer;background:var(--bg);position:relative;font-weight:400}
+.drop.over,.drop:focus-within{background:var(--soft)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop img{max-height:220px;max-width:100%;border-radius:10px}
+.check{display:flex;gap:10px;align-items:center}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.empty{text-align:center;padding:34px;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+#toast{position:fixed;left:14px;right:14px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:440px;margin-left:auto;background:var(--side);color:#fff6e6;border:1px solid var(--gold);border-radius:12px;padding:13px 16px;z-index:20}
+#toast:empty{display:none}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px;max-width:min(380px,calc(100% - 32px))}
+dialog::backdrop{background:#0008}
+.busy{position:fixed;inset:0;background:#1c120bb0;display:grid;place-items:center;z-index:30;color:#fff6e6;font-weight:600;text-align:center;padding:20px}
+.busy i{display:block;width:38px;height:38px;border-radius:50%;border:4px solid #ffffff40;border-top-color:var(--gold);margin:0 auto 12px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ .auth{grid-template-columns:1fr}.auth-art{display:none}
+ .app{display:block}
+ .side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
+ .side .brand,.side .nav.desk{display:none}
+ .side{padding-inline:2px;gap:0}
+ .side a.nav{flex-direction:column;gap:3px;font-size:10.5px;padding:7px 1px;flex:1;min-width:0;text-align:center}
+ main{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){.busy i{animation:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="toast" role="status"></div>
+<dialog id="ask"><p id="ask-text"></p><div class="row"><button class="btn ghost" id="ask-no">Cancel</button><button class="btn danger" id="ask-yes">Delete</button></div></dialog>
+<div id="busy" class="busy" hidden><div><i></i><span id="busy-text"></span></div></div>
+
 <script>
-// SETUP: paste your Supabase Project URL and publishable (anon) key. Never the secret or service_role key.
+'use strict';
+// ---------- Settings ----------
+// Publishable (anon) key only. Never put the secret or service_role key here.
 const SUPABASE_URL='https://icbjzjglbtrqeropqouz.supabase.co';
 const SUPABASE_KEY='sb_publishable_4w-c687xBtXgSyR-unbPiw_aBjgaF1v';
 const ADMIN_EMAILS=['essieno29@gmail.com','samabundance2@gmail.com']; // lowercase
 const REPO='https://api.github.com/repos/samabundance2-eng/essieno-building-mart/contents/';
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
-let P=structuredClone(window.SITE?.products||[]),E=load('ebm-enquiries',[]),token='',user='',view='Dashboard',dirty=false;
-const say=m=>$('#msg').textContent=m;
-const keep=()=>{try{localStorage.setItem('ebm-enquiries',JSON.stringify(E))}catch{say('This browser could not save the enquiry.')}};
-const src=p=>p.images?.[0]||p.image||window.IMAGES?.[p.id]||`assets/${p.id}.webp`;
-const pics=p=>p.images||[src(p)];
-const cats=()=>[...new Set(P.map(p=>p.category||'Uncategorised'))];
+// Account lockout: after every LOCK_TRIES wrong tries, wait the next number of minutes.
+const LOCK_TRIES=3, LOCK_MINUTES=[3,5,15,60];
+const IDLE_MINUTES=30;
+
+// ---------- Helpers ----------
+const $=(s,e=document)=>e.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,s=localStorage){try{return JSON.parse(s.getItem(k))}catch{return null}},set(k,v,s=localStorage){try{s.setItem(k,JSON.stringify(v))}catch{}},del(k,s=localStorage){try{s.removeItem(k)}catch{}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;clearTimeout(t.h);t.h=setTimeout(()=>t.textContent='',7000)};
+const busy=m=>{$('#busy').hidden=!m;$('#busy-text').textContent=m||''};
+const b64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const ask=text=>new Promise(done=>{const d=$('#ask');$('#ask-text').textContent=text;const end=v=>{d.close();done(v)};$('#ask-yes').onclick=()=>end(true);$('#ask-no').onclick=()=>end(false);d.oncancel=()=>done(false);d.showModal()});
+const BACK='<span aria-hidden="true">←</span>';
+
+// ---------- Account lockout ----------
+const lock={
+ read(n){return store.get('ebm-lock-'+n)||{fails:0,level:0,until:0}},
+ left(n){return Math.max(0,this.read(n).until-Date.now())},
+ fail(n){const s=this.read(n);s.fails++;if(s.fails>=LOCK_TRIES){s.until=Date.now()+LOCK_MINUTES[Math.min(s.level,LOCK_MINUTES.length-1)]*60000;s.level++;s.fails=0}store.set('ebm-lock-'+n,s)},
+ tries(n){return LOCK_TRIES-this.read(n).fails},
+ reset(n){store.del('ebm-lock-'+n)}
+};
+let ticker;
+// Disables a form while it is locked and shows the countdown.
+function guard(form,name){
+ clearInterval(ticker);
+ const box=$('.locked',form),button=$('[type=submit]',form);
+ const tick=()=>{const ms=lock.left(name),on=ms>0;box.hidden=!on;button.disabled=on;
+  if(on){const s=Math.ceil(ms/1000);$('b',box).textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}else clearInterval(ticker)};
+ tick();if(lock.left(name))ticker=setInterval(tick,1000);
+}
+const lockBox=why=>`<div class="locked" role="alert" hidden><span>${why}</span><b></b><span class="hint">Please wait, then try again.</span></div>`;
+const wrongText=name=>lock.left(name)?'':` ${lock.tries(name)} ${lock.tries(name)===1?'try':'tries'} left before a wait.`;
+
+// ---------- Supabase sign-in ----------
+async function sb(path,{body,token,method='POST'}={}){
+ let r;try{r=await fetch(SUPABASE_URL+'/auth/v1/'+path,{method,headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined})}
+ catch{throw Object.assign(new Error('No connection. Check your internet and try again.'),{status:0})}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(j.error_description||j.msg||j.message||'Sign-in service error.'),{status:r.status});
+ return j;
+}
+let session=store.get('ebm-session',sessionStorage);
+const saveSession=j=>{session={access:j.access_token,refresh:j.refresh_token,email:(j.user?.email||'').toLowerCase()};store.set('ebm-session',session,sessionStorage)};
+async function checkSession(){
+ if(!session)return false;
+ try{const u=await sb('user',{method:'GET',token:session.access});return ADMIN_EMAILS.includes((u.email||'').toLowerCase())}
+ catch(e){
+  if(e.status!==401&&e.status!==403)return false;
+  try{saveSession(await sb('token?grant_type=refresh_token',{body:{refresh_token:session.refresh}}));return ADMIN_EMAILS.includes(session.email)}catch{return false}
+ }
+}
+function signOut(message){
+ for(const k of ['ebm-session','ebm-vault','ebm-key'])store.del(k,sessionStorage);
+ session=null;token='';data=null;drafts={};stack=[];
+ history.replaceState(null,'',location.pathname);
+ showLogin(message);
+}
+
+// ---------- GitHub key, stored encrypted with your password ----------
+let token=store.get('ebm-key',sessionStorage)||'';
+async function deriveVault(password,email){
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:250000,salt:new TextEncoder().encode('ebm:'+email)},base,256);
+ store.set('ebm-vault',b64(new Uint8Array(bits)),sessionStorage);
+}
+const vaultKey=()=>crypto.subtle.importKey('raw',unb64(store.get('ebm-vault',sessionStorage)),'AES-GCM',false,['encrypt','decrypt']);
+async function keepToken(value){
+ token=value;store.set('ebm-key',value,sessionStorage);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const out=await crypto.subtle.encrypt({name:'AES-GCM',iv},await vaultKey(),new TextEncoder().encode(value));
+ store.set('ebm-key-'+session.email,{iv:b64(iv),data:b64(new Uint8Array(out))});
+}
+async function openToken(){
+ let old=null;try{old=localStorage.getItem('ebm-token')}catch{}
+ if(old){await keepToken(old);store.del('ebm-token');return}
+ const saved=store.get('ebm-key-'+session.email);if(!saved)return;
+ try{const out=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(saved.iv)},await vaultKey(),unb64(saved.data));token=new TextDecoder().decode(out);store.set('ebm-key',token,sessionStorage)}catch{}
+}
+
+// ---------- GitHub publishing ----------
 async function gh(path,body){
- const r=await fetch(REPO+path,{method:body?'PUT':'GET',cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
- if(r.status==404&&!body)return null;
- if(!r.ok)throw Error((await r.json()).message);
+ let r;try{r=await fetch(REPO+path,{method:body?'PUT':'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token},body:body?JSON.stringify(body):undefined})}
+ catch{throw new Error('No connection to GitHub. Check your internet and try again.')}
+ if(!r.ok){
+  const why=r.status===401?'The publishing key is wrong or has expired. Open Settings and paste a new one.':
+   r.status===403||(r.status===404&&body)?'This key is not allowed to publish. It needs "Contents: Read and write" for the website repository.':
+   r.status===409?'The website changed while saving.':'GitHub error '+r.status+'.';
+  throw Object.assign(new Error(why),{status:r.status});
+ }
  return r.json();
 }
-const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
-const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
-async function put(path,content){const old=await gh(path);await gh(path,{message:'Admin update: '+path,content,sha:old?.sha})}
+const parse=text=>JSON.parse(text.slice(text.indexOf('/*DATA*/')+8,text.indexOf('/*END*/')));
+let data=null;
+async function load(){
+ let text;
+ if(token){const f=await gh('content.js');text=new TextDecoder().decode(unb64(f.content))}
+ else text=await (await fetch('content.js?'+Date.now())).text();
+ data=parse(text);
+}
+// Reads the newest copy, applies one change, writes it back. Retries once if someone else saved first.
+async function publish(change,note){
+ if(!token)throw new Error('Add the publishing key in Settings first.');
+ for(let attempt=0;;attempt++){
+  const file=await gh('content.js');
+  const text=new TextDecoder().decode(unb64(file.content));
+  const next=parse(text);change(next);
+  const start=text.indexOf('/*DATA*/')+8,end=text.indexOf('/*END*/');
+  const out=text.slice(0,start)+JSON.stringify(next,null,1).replace(/</g,'\\u003c')+text.slice(end);
+  try{await gh('content.js',{message:note,sha:file.sha,content:b64(new TextEncoder().encode(out))});data=next;return}
+  catch(e){if(e.status!==409||attempt)throw e}
+ }
+}
+const local={}; // photos uploaded in this session, shown before the website refreshes
+const photoSrc=p=>local[p]||p;
 async function shrink(file){
- const im=await createImageBitmap(file),k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');
- c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+ let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch{throw new Error('That picture format cannot be read. Use a JPG or PNG photo.')}
+ const k=Math.min(1,1400/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+ c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
  return c.toDataURL('image/jpeg',.82);
 }
-async function publish(){
- if(!token){view='Settings';render();return say('Paste your GitHub token first.')}
- try{
-  say('Uploading. Keep this page open.');
-  let n=0;
-  for(const p of P)for(let i=0;i<(p.images||[]).length;i++){
-   const u=p.images[i];if(!u.startsWith('data:'))continue;
-   const path=`uploads/${p.id}-${Date.now()}-${n++}.jpg`;await put(path,u.split(',')[1]);p.images[i]=path;
-  }
-  P.forEach(p=>{if(p.images?.length)p.image=p.images[0]});
-  const gallery=`document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;const p=window.SITE.products.find(p=>p.id===b.dataset.view);setTimeout(()=>{const d=document.querySelector('dialog[open]');if(!d)return;d.querySelector('.more-pics')?.remove();const w=document.createElement('div');w.className='more-pics';w.style.cssText='display:flex;gap:8px;overflow-x:auto;padding:12px';(p?.images||[]).slice(1).forEach(s=>{const i=new Image();i.src=s;i.alt=p.name;i.style.height='110px';w.append(i)});d.append(w)},50)});`;
-  await put('admin-data.js',b64(`window.SITE.products=${JSON.stringify(P,null,1)};\n${gallery}\n`));
-  const f=await gh('index.html'),html=unb64(f.content);
-  if(!html.includes('admin-data.js')){
-   const out=html.replace(/<script[^>]*src=["']?script5\.js/,m=>'<script src="admin-data.js"><\/script>\n'+m);
-   if(out==html)throw Error('Could not find script5.js in index.html');
-   await gh('index.html',{message:'Load admin data',content:b64(out),sha:f.sha});
-  }
-  dirty=false;say('Published. GitHub Pages may take a few minutes to update.');render();
- }catch(err){say('Publish failed: '+err.message)}
+async function upload(dataUrl,kind){
+ const path=`uploads/${kind}-${Date.now()}.jpg`;
+ await gh(path,{message:'Add photo from admin',content:dataUrl.split(',')[1]});
+ local[path]=dataUrl;return path;
 }
-const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
-const views={
- Dashboard:()=>{
-  const shown=P.filter(p=>p.show!==false),fresh=E.filter(e=>e.status=='New').length;
-  const todo=P.filter(p=>p.show===false||!p.short||!(p.images||p.image||window.IMAGES?.[p.id]));
-  return `<div class="hero"><small>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</small><h2>${greet()}, Abundance</h2><p>${fresh?`${fresh} new enquir${fresh>1?'ies need':'y needs'} a reply.`:'No new enquiries waiting.'}</p><button class="btn" data-new data-v="Products">Add product</button> <button class="btn" data-v="Customers">Add enquiry</button></div>
-  <div class="grid stats">${[['New enquiries',fresh,'Customers'],['Products on website',shown.length,'Products'],['Hidden products',P.length-shown.length,'Products'],['Categories',cats().length,'Categories']].map(([l,n,v])=>`<button class="card stat" data-v="${v}"><strong>${n}</strong>${l}</button>`).join('')}</div>
-  <div class="grid"><div class="card"><h3>Products by category</h3>${cats().map(c=>{const n=P.filter(p=>(p.category||'Uncategorised')==c).length;return `<div>${esc(c)} (${n})<div class="meter"><i style="width:${n/P.length*100}%"></i></div></div>`}).join('')}</div>
-  <div class="card"><h3>Needs attention</h3>${todo.slice(0,5).map(p=>`<div class="line">${esc(p.name)}<small>${p.show===false?'Hidden':!p.short?'No description':'No photo'}</small></div>`).join('')||'Every product is complete.'}</div>
-  <div class="card"><h3>Recent enquiries</h3>${E.slice(0,4).map(e=>`<div class="line">${esc(e.name)}<small>${esc(e.status)}</small></div>`).join('')||'None yet. Add one when a customer asks.'}</div></div>`},
- Products:()=>`<p><button class="btn" data-new>Add product</button></p><div class="grid">${P.map((p,i)=>`<div class="card" data-i="${i}">
- <label>Name<input data-k="name" value="${esc(p.name)}"></label><label>Category<input data-k="category" value="${esc(p.category)}"></label>
- <label>Short description<input data-k="short" value="${esc(p.short)}"></label><label>Full description<textarea data-k="long" rows="3">${esc(p.long)}</textarea></label>
- <div class="thumbs">${pics(p).map((u,j)=>`<div><img src="${esc(u)}" alt=""><button class="link" data-rm="${j}">Remove</button></div>`).join('')}</div>
- <label class="drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Add photos</b><small>Tap to choose, or drag them here. The first is the main photo.</small><input type="file" accept="image/*" multiple data-files></label>
- <label><input type="checkbox" data-show ${p.show===false?'':'checked'}> Show on website</label><button class="link" data-del>Delete product</button></div>`).join('')}</div>`,
- Categories:()=>cats().map(c=>`<div class="card"><b>${esc(c)}</b>${P.filter(p=>(p.category||'Uncategorised')==c).map(p=>esc(p.name)).join(', ')}</div>`).join('')+'<p>To move a product, change its category under Products.</p>',
- Customers:()=>`<form class="card"><input name="name" placeholder="Customer name" required><input name="phone" placeholder="Phone, e.g. 2348012345678" required><textarea name="msg" placeholder="What they asked for" required></textarea><button class="btn">Add enquiry</button></form>${E.map((e,i)=>`<div class="card" data-e="${i}"><b>${esc(e.name)}</b>${esc(e.msg)}<a class="link" href="https://wa.me/${esc(e.phone.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp ${esc(e.phone)}</a><select aria-label="Status">${['New','Contacted','Closed'].map(s=>`<option ${s==e.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')}`,
- Settings:()=>`<div class="card"><label>GitHub token<input type="password" id="tok" value="${esc(token)}"></label><p>Use a fine-grained token for this repository only, with Contents set to Read and write. It stays on this device until you log out. Never put it in your website files.</p></div>`
-};
+
+// ---------- Sign-in screens ----------
+function authShell(backHtml,inner){
+ $('#root').innerHTML=`<div class="auth"><div class="auth-art"><h2>Building Stronger Homes.</h2><p>Essieno Building Mart · Quality with Sincerity</p></div><div class="auth-side">${backHtml}<div class="auth-box"><img src="assets/file01.png" alt="Essieno logo">${inner}</div></div></div>`;
+}
+const pwField=(name,label,auto)=>`<label class="pw">${label}<input type="password" name="${name}" autocomplete="${auto}" required><button type="button" data-show>Show</button></label>`;
+function showLogin(message=''){
+ authShell(`<a class="back" href="index.html">${BACK} Back to website</a>`,
+  `<h1>Sign in</h1><form id="f-login" style="display:grid;gap:14px">${lockBox('Too many wrong tries. Sign-in is locked.')}
+  <label>Email<input type="email" name="email" autocomplete="username" required></label>
+  ${pwField('password','Password','current-password')}
+  <p class="err" role="alert">${esc(message)}</p>
+  <button class="btn" type="submit">Sign in</button></form>
+  <button class="linkbtn" id="to-forgot">Forgot your password?</button>`);
+ const f=$('#f-login');guard(f,'signin');
+ $('#to-forgot').onclick=showForgot;
+ f.onsubmit=async e=>{e.preventDefault();if(lock.left('signin'))return guard(f,'signin');
+  const email=f.email.value.trim().toLowerCase(),password=f.password.value,out=$('.err',f);out.textContent='';
+  busy('Signing in…');
+  try{
+   const j=await sb('token?grant_type=password',{body:{email,password}});
+   if(!ADMIN_EMAILS.includes((j.user?.email||'').toLowerCase()))throw Object.assign(new Error(),{status:400});
+   lock.reset('signin');saveSession(j);await deriveVault(password,session.email);await openToken();await enter();
+  }catch(err){
+   if(err.status===400||err.status===401){lock.fail('signin');out.textContent='Email or password is not correct.'+wrongText('signin');f.password.value=''}
+   else if(err.status===429)out.textContent='The sign-in service has blocked tries for a while. Wait a few minutes.';
+   else out.textContent=err.message;
+   guard(f,'signin');
+  }finally{busy('')}
+ };
+}
+function showForgot(){
+ authShell(`<button class="back" id="b">${BACK} Back to sign in</button>`,
+  `<h1>Reset password</h1><p class="hint">We email a link to an admin address.</p><form id="f-reset" style="display:grid;gap:14px">${lockBox('Too many reset requests.')}
+  <label>Admin email<input type="email" name="email" autocomplete="username" required></label><p class="err" role="alert"></p><p class="ok" role="status"></p><button class="btn" type="submit">Email me a link</button></form>`);
+ $('#b').onclick=()=>showLogin();
+ const f=$('#f-reset');guard(f,'reset');
+ f.onsubmit=async e=>{e.preventDefault();if(lock.left('reset'))return guard(f,'reset');
+  const email=f.email.value.trim().toLowerCase();$('.err',f).textContent='';
+  busy('Sending…');
+  try{
+   if(ADMIN_EMAILS.includes(email))await sb('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{body:{email}});
+   lock.fail('reset');$('.ok',f).textContent='If that is an admin email, a reset link is on its way.';
+  }catch(err){$('.err',f).textContent=err.message}
+  finally{busy('');guard(f,'reset')}
+ };
+}
+function showNewPassword(access){
+ authShell(`<button class="back" id="b">${BACK} Back to sign in</button>`,
+  `<h1>Choose a new password</h1><form id="f-new" style="display:grid;gap:14px">${lockBox('Too many tries.')}
+  ${pwField('one','New password (at least 10 characters)','new-password')}${pwField('two','Type it again','new-password')}<p class="err" role="alert"></p><button class="btn" type="submit">Save password</button></form>`);
+ $('#b').onclick=()=>showLogin();
+ const f=$('#f-new');guard(f,'newpw');
+ f.onsubmit=async e=>{e.preventDefault();if(lock.left('newpw'))return guard(f,'newpw');
+  const out=$('.err',f);
+  if(f.one.value.length<10)return out.textContent='Use at least 10 characters.';
+  if(f.one.value!==f.two.value)return out.textContent='The two passwords are different.';
+  busy('Saving…');
+  try{await sb('user',{method:'PUT',token:access,body:{password:f.one.value}});lock.reset('newpw');lock.reset('signin');showLogin('Password saved. Sign in with the new one.')}
+  catch(err){lock.fail('newpw');out.textContent=err.message;guard(f,'newpw')}
+  finally{busy('')}
+ };
+}
+
+// ---------- Admin screens ----------
+const icon={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',services:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3z"/>',projects:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/>',enquiries:'<path d="M3 6h18v12H3zM3 7l9 7 9-7"/>',business:'<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',out:'<path d="M10 4H5v16h5M14 8l4 4-4 4M9 12h9"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg>`;
+const NAV=[['home','Home'],['enquiries','Enquiries'],['services','Services'],['projects','Projects'],['business','Business'],['settings','Settings']];
+const KIND={services:{one:'service',title:'name',text:'short',head:'Services',sub:'These appear on your Services page.'},projects:{one:'project',title:'title',text:'description',head:'Projects',sub:'The first three also appear on your home page.'}};
+let drafts={},stack=[];
+const route=()=>{const p=location.hash.replace(/^#\/?/,'').split('/');return{view:p[0]||'home',id:p[1]||''}};
+const go=h=>{location.hash='#/'+h};
+
+// Return to a list without leaving the finished form behind in the Back history.
+const leave=kind=>{if(stack[stack.length-2]==='#/'+kind)history.back();else location.replace('#/'+kind)};
+async function enter(){
+ busy('Opening your website…');
+ let problem='';
+ try{await load()}catch(e){problem=e.message;const t=token;token='';try{await load()}catch{}token=t}
+ busy('');
+ if(!data){signOut('content.js is missing from the website. Upload it, then sign in again.');return}
+ $('#root').innerHTML=`<div class="app"><nav class="side" aria-label="Admin"><div class="brand"><img src="assets/file01.png" alt=""><div><b>ESSIENO</b><small>Admin</small></div></div>
+  ${NAV.map(([k,n])=>`<a class="nav" data-nav="${k}" href="#/${k}">${svg(k)}${n}</a>`).join('')}
+  <button class="nav end desk" data-out>${svg('out')}Sign out</button></nav><main></main></div>`;
+ stack=[];if(!location.hash.startsWith('#/'))history.replaceState(null,'','#/home');
+ render();if(problem)toast(problem);
+}
 function render(){
- if(!user){$('nav').hidden=true;$('main').innerHTML=`<form class="card login" id="login"><h1>Essieno admin</h1><p>Sign in to manage your website.</p><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="btn">Log in</button><button type="button" class="link" data-reset>Forgot password?</button></form>`;return}
- $('nav').hidden=false;
- $('nav').innerHTML=Object.keys(views).map(v=>`<button data-v="${v}" ${v==view?'aria-current="page"':''}>${v}</button>`).join('')+'<button data-pub>Publish changes</button><button data-out>Log out</button>';
- $('main').innerHTML=(view=='Dashboard'?'':`<h1>${view}</h1>`)+views[view]();
+ if(!session||!$('main'))return;
+ const {view,id}=route(),here=location.hash;
+ if(stack[stack.length-2]===here)stack.pop();else if(stack[stack.length-1]!==here)stack.push(here);
+ document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===view));
+ const label=view==='home'?'Back to website':'Back';
+ $('main').innerHTML=`<div class="top"><button class="back" data-back>${BACK} ${label}</button><div class="row"><a class="btn ghost" href="index.html" target="_blank" rel="noopener">View website</a><button class="btn ghost" data-out>Sign out</button></div></div>
+  ${token?'':'<div class="panel warn"><h3>Publishing is not set up yet</h3><p class="hint">You can look around. To save changes, <a href="#/settings">add the publishing key in Settings</a>.</p></div>'}<div id="view"></div>`;
+ const v=$('#view');
+ if(KIND[view])id?editor(v,view,id):list(v,view);
+ else if(view==='enquiries')enquiries(v);
+ else if(view==='business')business(v);
+ else if(view==='settings')settings(v);
+ else home(v);
+ scrollTo(0,0);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if('out'in b.dataset){if(dirty&&!confirm('Log out and lose unpublished changes?'))return;dirty=false;store('remove');try{sessionStorage.removeItem('ebm-user')}catch{}return location.reload()}
- if('reset'in b.dataset)return reset();const d=b.dataset,i=b.closest('[data-i]')?.dataset.i;
- if(d.v&&!('new'in d))view=d.v;else if('pub'in d)return publish();
- else if('new'in d){view='Products';P.unshift({id:'p'+Date.now(),name:'New product',short:'',long:'',images:[],show:false});dirty=true}
- else if(d.rm){P[i].images=pics(P[i]).filter((_,j)=>j!=d.rm);if(!P[i].images.length)delete P[i].image;dirty=true}
- else if('del'in d){if(!confirm('Delete this product?'))return;P.splice(i,1);dirty=true}
- else return;render()});
-document.addEventListener('input',e=>{const t=e.target;if(t.id=='tok'){token=t.value.trim();store('set',token)}if(t.dataset.k){P[t.closest('[data-i]').dataset.i][t.dataset.k]=t.value;dirty=true}});
-document.addEventListener('change',async e=>{const t=e.target,i=t.closest('[data-i]')?.dataset.i,n=t.closest('[data-e]')?.dataset.e;
- if(n!=null){E[n].status=t.value;keep()}
- else if('show'in t.dataset){P[i].show=t.checked;dirty=true}
- else if('files'in t.dataset){const p=P[i];try{const added=await Promise.all([...t.files].map(shrink));p.images=[...pics(p).filter(u=>p.images||p.image||window.IMAGES?.[p.id]),...added];dirty=true;render()}catch{say('One of those files could not be read as a photo.')}}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='login')return login(new FormData(e.target));E.unshift({...Object.fromEntries(new FormData(e.target)),status:'New'});keep();render()});
-for(const type of ['dragover','dragleave','drop'])document.addEventListener(type,e=>{if(!e.dataTransfer?.types.includes('Files'))return;e.preventDefault();const z=e.target.closest?.('.drop');if(!z)return;z.classList.toggle('over',type=='dragover');if(type=='drop'){const i=z.querySelector('input');i.files=e.dataTransfer.files;i.dispatchEvent(new Event('change',{bubbles:true}))}});
-addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
-function store(a,v){try{if(a=='get')return localStorage.getItem('ebm-token')||'';a=='set'?localStorage.setItem('ebm-token',v):localStorage.removeItem('ebm-token')}catch{return ''}}
-async function auth(path,body,method='POST',jwt){
- if(SUPABASE_URL.startsWith('PASTE')||SUPABASE_KEY.startsWith('PASTE'))throw Error('Add your Supabase URL and key to admin.html first.');
- const r=await fetch(SUPABASE_URL.replace(/\/+$/,'')+'/auth/v1/'+path,{method,headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,...(jwt&&{Authorization:'Bearer '+jwt})},body:JSON.stringify(body)});
- const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error_description||d.msg||d.message||'Request failed');return d;
+function home(v){
+ const count=k=>data[k].filter(x=>x.show!==false).length;
+ const hour=new Date().getHours();
+ v.innerHTML=`<div class="head"><div><h1>Good ${hour<12?'morning':hour<17?'afternoon':'evening'}</h1><p>What would you like to change today?</p></div></div>
+  <div class="tiles"><a class="tile" href="#/enquiries"><b id="new-count">–</b><span>new enquiries</span></a><a class="tile" href="#/services"><b>${count('services')}</b><span>services on your website</span></a><a class="tile" href="#/projects"><b>${count('projects')}</b><span>projects on your website</span></a></div>
+  <div class="panel"><h2>Quick actions</h2><div class="row"><a class="btn" href="#/projects/new">Add project photo</a><a class="btn ghost" href="#/services/new">Add service</a><a class="btn ghost" href="#/business">Change phone or opening hours</a></div>
+  <p class="hint">Saved changes reach the website in about one to two minutes. Enquiries also arrive in your business email.</p></div>`;
+ rows('?done=eq.false&select=id').then(r=>{const el=$('#new-count');if(el)el.textContent=r.length}).catch(()=>{});
 }
-function enter(email){user=email;token=store('get');say('');render()}
-async function login(f){
- try{const d=await auth('token?grant_type=password',{email:f.get('email'),password:f.get('password')});
-  if(!ADMIN_EMAILS.includes(d.user.email.toLowerCase()))throw Error('This account is not an admin.');
-  try{sessionStorage.setItem('ebm-user',d.user.email)}catch{}enter(d.user.email)
- }catch(e){say(e.message=='Invalid login credentials'?'Wrong email or password.':e.message)}
+// ---------- Enquiries ----------
+async function rows(query,method='GET',body){
+ const call=()=>fetch(SUPABASE_URL+'/rest/v1/enquiries'+query,{method,cache:'no-store',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access,'Content-Type':'application/json',Prefer:method==='GET'?'':'return=minimal'},body:body?JSON.stringify(body):undefined});
+ let r;try{r=await call();if(r.status===401){saveSession(await sb('token?grant_type=refresh_token',{body:{refresh_token:session.refresh}}));r=await call()}}
+ catch{throw new Error('Could not reach the enquiry list. Check your internet and try again.')}
+ if(!r.ok)throw Object.assign(new Error(r.status===404?'setup':'The enquiry list could not be opened (error '+r.status+').'),{status:r.status});
+ return method==='GET'?r.json():null;
 }
-async function reset(){const email=document.querySelector('[name=email]').value.trim().toLowerCase();if(!ADMIN_EMAILS.includes(email))return say('Type your admin email first.');try{await auth('recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email});say('Password reset email sent.')}catch(e){say(e.message)}}
-// Arriving from the reset email: choose a new password.
-async function recover(){
- const h=new URLSearchParams(location.hash.slice(1));if(h.get('type')!='recovery')return;
- history.replaceState(null,'',location.pathname);
- const password=prompt('Type your new password');if(!password)return;
- try{await auth('user',{password},'PUT',h.get('access_token'));say('Password changed. Log in with the new one.')}catch(e){say(e.message)}
+const waNumber=p=>{const n=p.replace(/\D/g,'');return n.startsWith('0')?'234'+n.slice(1):n};
+async function enquiries(v){
+ v.innerHTML='<div class="head"><div><h1>Enquiries</h1><p>Sent from your website. Newest first.</p></div><button class="btn ghost" data-refresh>Refresh</button></div><div id="enq"><div class="empty">Loading…</div></div>';
+ let list;
+ try{list=await rows('?select=*&order=created_at.desc&limit=200')}
+ catch(e){const el=$('#enq');if(el)el.innerHTML=`<div class="panel warn">${e.message==='setup'?'<h3>One setup step is needed</h3><p class="hint">In Supabase, open SQL Editor, paste the file enquiries-setup.sql and press Run. Then press Refresh.</p>':`<p class="err">${esc(e.message)}</p>`}</div>`;return}
+ const el=$('#enq');if(!el)return;
+ el.innerHTML=list.length?`<div class="list">${list.map(q=>`<article class="item"><div class="body"><span class="badge">${q.done?'Handled':'New'}</span><h3>${esc(q.service||'General enquiry')}</h3><p><b>${esc(q.name)}</b> · ${esc(q.phone)}${q.email?'<br>'+esc(q.email):''}</p><p>${esc(q.message)}</p><p>${esc(new Date(q.created_at).toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'}))}</p></div>
+  <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(waNumber(q.phone))}">WhatsApp</a><a class="btn ghost" href="tel:${esc(q.phone.replace(/[^\d+]/g,''))}">Call</a>${q.email?`<a class="btn ghost" href="mailto:${esc(encodeURIComponent(q.email).replace('%40','@'))}">Email</a>`:''}<button class="btn ghost" data-done="${esc(q.id)}" data-to="${!q.done}">${q.done?'Mark as new':'Mark handled'}</button><button class="btn danger" data-remove="${esc(q.id)}">Delete</button></div></article>`).join('')}</div>`
+  :'<div class="empty">No enquiries yet. They appear here when a visitor sends one from your website.</div>';
 }
-recover();
-try{user=sessionStorage.getItem('ebm-user')||''}catch{}
-user?enter(user):render();
-</script></body></html>
+function list(v,kind){
+ const k=KIND[kind],items=data[kind];
+ v.innerHTML=`<div class="head"><div><h1>${k.head}</h1><p>${k.sub}</p></div><a class="btn" href="#/${kind}/new">Add ${k.one}</a></div>
+  ${items.length?`<div class="list">${items.map((x,i)=>`<article class="item"><img src="${esc(photoSrc(x.image))}" alt="" loading="lazy"><div class="body">${x.show===false?'<span class="badge">Hidden from website</span>':''}<h3>${esc(x[k.title])}</h3><p>${esc(x[k.text])}</p></div>
+  <div class="row"><a class="btn" href="#/${kind}/${esc(x.id)}">Edit</a><button class="btn ghost" data-up="${esc(x.id)}" ${i?'':'disabled'} aria-label="Move ${esc(x[k.title])} earlier">↑ Earlier</button><button class="btn danger" data-del="${esc(x.id)}">Delete</button></div></article>`).join('')}</div>`
+  :`<div class="empty">No ${kind} yet. Use “Add ${k.one}” to create the first one.</div>`}`;
+}
+function editor(v,kind,id){
+ const k=KIND[kind],isNew=id==='new',saved=data[kind].find(x=>x.id===id);
+ if(!isNew&&!saved){v.innerHTML='<div class="empty">That item no longer exists.</div>';return}
+ const key=kind+'/'+id;
+ const d=drafts[key]||{...(saved||{[k.title]:'',[k.text]:'',long:'',image:'',show:true})};
+ const service=kind==='services',src=d.newPhoto||photoSrc(d.image);
+ v.innerHTML=`<div class="head"><div><h1>${isNew?'Add':'Edit'} ${k.one}</h1><p>${drafts[key]?'You have changes that are not saved.':'Fill this in, then save.'}</p></div></div>
+  <form id="f-item" class="panel">
+  <label class="drop" id="drop">${src?`<img src="${esc(src)}" alt="Chosen photo"><span class="hint">Tap to change the photo</span>`:'<b>Add a photo</b><span class="hint">Tap to choose from your phone or camera, or drop it here</span>'}<input type="file" id="file" accept="image/*"></label>
+  <label>${service?'Service name':'Project title'}<input type="text" name="title" maxlength="60" required value="${esc(d[k.title])}"></label>
+  <label>Short description<textarea name="text" rows="2" maxlength="140" required>${esc(d[k.text])}</textarea></label>
+  ${service?`<label>More details <span class="hint">Shown under “Learn more”. Optional.</span><textarea name="long" rows="4" maxlength="600">${esc(d.long)}</textarea></label>`:''}
+  <label class="check"><input type="checkbox" name="show" ${d.show!==false?'checked':''}> Show on website</label>
+  <p class="err" role="alert"></p>
+  <div class="row"><button class="btn" type="submit">Save and publish</button><button class="btn ghost" type="button" data-discard="${kind}">Cancel</button></div></form>`;
+ const f=$('#f-item'),out=$('.err',f),drop=$('#drop');
+ const read=()=>{d[k.title]=f.elements.title.value;d[k.text]=f.elements.text.value;if(service)d.long=f.elements.long.value;d.show=f.elements.show.checked;drafts[key]=d};
+ const take=async file=>{if(!file)return;read();busy('Preparing photo…');try{d.newPhoto=await shrink(file);render()}catch(e){out.textContent=e.message}finally{busy('')}};
+ f.oninput=e=>{if(e.target.id!=='file')read()};
+ $('#file').onchange=e=>take(e.target.files[0]);
+ drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+ drop.ondragleave=()=>drop.classList.remove('over');
+ drop.ondrop=e=>{e.preventDefault();take(e.dataTransfer.files[0])};
+ f.onsubmit=async e=>{e.preventDefault();read();out.textContent='';
+  if(!d.newPhoto&&!d.image)return out.textContent='Add a photo first.';
+  if(!d[k.title].trim()||!d[k.text].trim())return out.textContent='Fill in the name and the short description.';
+  busy('Publishing…');
+  try{
+   if(!token)throw new Error('Add the publishing key in Settings first.');
+   if(d.newPhoto){d.image=await upload(d.newPhoto,k.one);delete d.newPhoto}
+   const item={...d,id:isNew?k.one+'-'+Date.now().toString(36):id,[k.title]:d[k.title].trim(),[k.text]:d[k.text].trim()};
+   await publish(c=>{const i=c[kind].findIndex(x=>x.id===item.id);if(i>=0)c[kind][i]=item;else if(kind==='projects')c[kind].unshift(item);else c[kind].push(item)},`${isNew?'Add':'Update'} ${k.one}: ${item[k.title]}`);
+   delete drafts[key];leave(kind);toast('Saved. The website updates in about one to two minutes.');
+  }catch(err){out.textContent=err.message}
+  finally{busy('')}
+ };
+}
+function business(v){
+ const b=data.business;
+ v.innerHTML=`<div class="head"><div><h1>Business details</h1><p>Shown on your contact page, footer and WhatsApp buttons.</p></div></div>
+  <form id="f-biz" class="panel"><label>Phone number as shown<input type="tel" name="phoneDisplay" required value="${esc(b.phoneDisplay)}"></label>
+  <label>WhatsApp and call number with country code<input type="tel" name="phoneIntl" required value="${esc(b.phoneIntl)}"><span class="hint">Example: +2348067824530</span></label>
+  <label>Email<input type="email" name="email" required value="${esc(b.email)}"></label>
+  <label>Opening hours<input type="text" name="hours" placeholder="Mon–Sat, 8am–6pm" value="${esc(b.hours)}"><span class="hint">Left empty, no hours are shown.</span></label>
+  <p class="err" role="alert"></p><div class="row"><button class="btn" type="submit">Save and publish</button></div></form>`;
+ const f=$('#f-biz');
+ f.onsubmit=async e=>{e.preventDefault();const out=$('.err',f);out.textContent='';
+  const next=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()]));
+  if(!/^\+\d{10,15}$/.test(next.phoneIntl.replace(/[\s-]/g,'')))return out.textContent='Start the WhatsApp number with + and the country code, for example +234.';
+  next.phoneIntl=next.phoneIntl.replace(/[\s-]/g,'');
+  busy('Publishing…');
+  try{await publish(c=>c.business=next,'Update business details');toast('Saved. The website updates in about one to two minutes.')}
+  catch(err){out.textContent=err.message}
+  finally{busy('')}
+ };
+}
+function settings(v){
+ v.innerHTML=`<div class="head"><div><h1>Settings</h1><p>Signed in as ${esc(session.email)}</p></div></div>
+  <form id="f-key" class="panel"><h2>Publishing key ${token?'<span class="badge">Saved</span>':''}</h2>
+  <p class="hint">This lets the admin save to your website. It is a GitHub “fine-grained token” for the website repository only, with Contents set to Read and write. It is stored encrypted on this device, and you need your password to use it.</p>
+  ${lockBox('Too many wrong keys.')}${pwField('key',token?'Replace the key':'Paste the key','off')}<p class="err" role="alert"></p>
+  <div class="row"><button class="btn" type="submit">Check and save key</button>${token?'<button class="btn danger" type="button" data-forget>Remove key from this device</button>':''}</div></form>
+  <form id="f-pass" class="panel"><h2>Change password</h2>${lockBox('Too many wrong passwords.')}
+  ${pwField('old','Current password','current-password')}${pwField('one','New password (at least 10 characters)','new-password')}<p class="err" role="alert"></p><div class="row"><button class="btn" type="submit">Change password</button></div></form>
+  <div class="panel"><h2>Safety</h2><p class="hint">After ${LOCK_TRIES} wrong tries you must wait ${LOCK_MINUTES[0]} minutes, then ${LOCK_MINUTES.slice(1).join(', then ')} minutes. You are signed out after ${IDLE_MINUTES} minutes without activity.</p><div class="row"><button class="btn ghost" data-out>Sign out</button></div></div>`;
+ const k=$('#f-key'),p=$('#f-pass');
+ const watch=(f,n)=>{const box=$('.locked',f),btn=$('[type=submit]',f);const t=()=>{const ms=lock.left(n);box.hidden=!ms;btn.disabled=!!ms;if(ms&&f.isConnected){const s=Math.ceil(ms/1000);$('b',box).textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');setTimeout(t,1000)}};t()};
+ watch(k,'key');watch(p,'password');
+ k.onsubmit=async e=>{e.preventDefault();if(lock.left('key'))return;const out=$('.err',k),value=k.key.value.trim();out.textContent='';
+  busy('Checking key…');const before=token;
+  try{
+   if(!/^(github_pat_|ghp_)\w{20,}$/.test(value))throw Object.assign(new Error('That does not look like a GitHub key.'),{status:401});
+   token=value;await gh('content.js');await keepToken(value);lock.reset('key');await load();render();toast('Key saved. You can now publish.');
+  }catch(err){token=before;if(err.status===401)lock.fail('key');out.textContent=err.message+(err.status===401?wrongText('key'):'');watch(k,'key')}
+  finally{busy('')}
+ };
+ p.onsubmit=async e=>{e.preventDefault();if(lock.left('password'))return;const out=$('.err',p);out.textContent='';
+  if(p.one.value.length<10)return out.textContent='Use at least 10 characters.';
+  busy('Changing password…');
+  try{
+   const j=await sb('token?grant_type=password',{body:{email:session.email,password:p.old.value}});
+   saveSession(j);await sb('user',{method:'PUT',token:session.access,body:{password:p.one.value}});
+   await deriveVault(p.one.value,session.email);if(token)await keepToken(token);
+   lock.reset('password');p.reset();toast('Password changed.');
+  }catch(err){if(err.status===400){lock.fail('password');out.textContent='Could not change it. Check your current password.'+wrongText('password');watch(p,'password')}else out.textContent=err.message}
+  finally{busy('')}
+ };
+}
+
+// ---------- Events ----------
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('show'in d){const i=b.parentElement.querySelector('input');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Show':'Hide'}
+ else if('out'in d)signOut();
+ else if('refresh'in d)render();
+ else if('done'in d||'remove'in d){
+  if('remove'in d&&!await ask('Delete this enquiry for good?'))return;
+  busy('Saving…');
+  try{await rows('?id=eq.'+encodeURIComponent(d.done||d.remove),'remove'in d?'DELETE':'PATCH','remove'in d?undefined:{done:d.to==='true'});render()}catch(err){toast(err.message)}finally{busy('')}
+ }
+ else if('back'in d){if(route().view==='home')location.href='index.html';else if(stack.length>1)history.back();else go('home')}
+ else if('discard'in d){const {view,id}=route();delete drafts[view+'/'+id];leave(d.discard)}
+ else if('forget'in d){store.del('ebm-key-'+session.email);store.del('ebm-key',sessionStorage);token='';render();toast('Key removed from this device.')}
+ else if('up'in d||'del'in d){
+  const kind=route().view,id=d.up||d.del,item=data[kind].find(x=>x.id===id);if(!item)return;
+  if('del'in d&&!await ask(`Delete “${item[KIND[kind].title]}” from your website?`))return;
+  busy('Publishing…');
+  try{
+   await publish(c=>{const i=c[kind].findIndex(x=>x.id===id);if(i<0)return;if('del'in d)c[kind].splice(i,1);else if(i>0)[c[kind][i-1],c[kind][i]]=[c[kind][i],c[kind][i-1]]},`${'del'in d?'Delete':'Move'} ${KIND[kind].one}`);
+   render();toast('del'in d?'Deleted.':'Order saved.');
+  }catch(err){toast(err.message)}
+  finally{busy('')}
+ }
+});
+addEventListener('hashchange',render);
+addEventListener('beforeunload',e=>{if(Object.keys(drafts).length)e.preventDefault()});
+let seen=Date.now();
+for(const ev of ['pointerdown','keydown','scroll','input'])addEventListener(ev,()=>seen=Date.now(),{passive:true,capture:true});
+setInterval(()=>{if(session&&Date.now()-seen>IDLE_MINUTES*60000)signOut('Signed out because there was no activity.')},15000);
+
+// ---------- Start ----------
+(async()=>{
+ const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get('type')==='recovery'&&h.get('access_token')){const t=h.get('access_token');history.replaceState(null,'',location.pathname);return showNewPassword(t)}
+ busy('Loading…');const ok=await checkSession();busy('');
+ ok?enter():showLogin();
+})();
+</script>
+</body>
+</html>
