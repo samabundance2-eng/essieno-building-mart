@@ -65,17 +65,17 @@ window.CONTENT = /*DATA*/{
    "show": true
   },
   {
-   "id": "p2",
-   "title": "Interior finishes",
-   "description": "Paint colours and interior wall finishes.",
-   "image": "projects/painting.jpg",
-   "show": true
-  },
-  {
    "id": "p3",
    "title": "Rainwater collection",
    "description": "Gutters and rainwater drainage.",
    "image": "uploads/project-1798427937124.jpg",
+   "show": true
+  },
+  {
+   "id": "p2",
+   "title": "Interior finishes",
+   "description": "Paint colours and interior wall finishes.",
+   "image": "projects/painting.jpg",
    "show": true
   },
   {
