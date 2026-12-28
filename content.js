@@ -58,13 +58,6 @@ window.CONTENT = /*DATA*/{
  ],
  "projects": [
   {
-   "id": "p1",
-   "title": "Roofing inspiration",
-   "description": "Stone-coated roofing and roof finishes.",
-   "image": "projects/roof-tiles.jpg",
-   "show": true
-  },
-  {
    "id": "p2",
    "title": "Interior finishes",
    "description": "Paint colours and interior wall finishes.",
