@@ -6,7 +6,7 @@ const styles=[['Safety orange','#f2bb40','#ed782d'],['Lime green','#f2eee1','#86
 let i=0;function set(){ask.innerHTML=draw(styles[i][1],styles[i][2])}set();
 const sel=document.createElement('select');sel.className='engineer-choice';sel.setAttribute('aria-label','Engineer outfit');styles.forEach((v,j)=>sel.add(new Option(v[0],j)));sel.onchange=()=>{i=Number(sel.value);set()};document.querySelector('#chat .chat-h').append(sel);
 
-const images={paint:'assets/file12.jpg',rain:'assets/file13.jpg',tiles:'assets/file14.jpg'};
+const images={paint:'photos/splash.jpg',rain:'photos/started.jpg',tiles:'photos/bungalow.jpg'};
 function photos(){document.querySelectorAll('.card img,.tile img').forEach(el=>{if(el.dataset.photoTry)return;const name=el.alt.toLowerCase();const key=name.includes('paint')?'paint':name.includes('rainwater')?'rain':name.includes('stone-coated')?'tiles':null;if(!key)return;el.dataset.photoTry='1';const fallback=el.src;el.onerror=()=>{el.onerror=null;el.src=fallback};el.src=images[key]})}
 new MutationObserver(photos).observe(document.querySelector('main'),{childList:true,subtree:true});photos();
 })();

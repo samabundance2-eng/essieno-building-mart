@@ -9,8 +9,8 @@
  const steps=[
   ['home','.hero .copy','Welcome to Essieno','Here you can discover our building materials and find ways to contact the team.'],
   ['services','#services-list','Services','Explore roofing, finishes and rainwater collection. Select Learn more for details.'],
-  ['projects','#project-gallery','Projects','Browse project ideas and photographs here.'],
-  ['about','[data-page="about"] .title','About Essieno','Get to know the business and what it supplies.'],
+  ['home','#project-gallery','Gallery','Browse our photographs here.'],
+  ['about','[data-page="about"] .title','About Essieno','Get to know the Group.'],
   ['contact','[data-page="contact"] .title','Contact and directions','Find the store, request information or get directions.']
  ];
  let index=-1,target=null,run=0;

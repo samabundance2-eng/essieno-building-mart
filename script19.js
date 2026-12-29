@@ -6,7 +6,7 @@
  const destinations=[
   [/\b(home|homepage|home page)\b/i,'home','Home'],
   [/\b(services?|roofing sheets?|roofing|paints?|gutters?|flooring|materials)\b/i,'services','Services'],
-  [/\b(projects?|project gallery)\b/i,'projects','Projects'],
+  [/\b(gallery|photos?|pictures?|projects?)\b/i,'home','Gallery'],
   [/\b(about|company|who we are)\b/i,'about','About Essieno'],
   [/\b(contact|showroom|directions|map|location|store)\b/i,'contact','Contact and directions']
  ];

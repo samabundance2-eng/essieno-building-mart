@@ -11,7 +11,6 @@ const toast=m=>{const t=$('#toast');(($$('dialog[open]')[0])||document.body).app
 
 const pic=p=>`<div class="pic"><img src="${img(p)}" alt="${esc(p.name)}" loading="lazy"></div>`;
 const card=p=>`<article class="card">${pic(p)}<div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p><div class="row"><button class="btn line" data-view="${p.id}">Learn more</button><button class="btn hotbtn" data-add="${p.id}">Request Information</button></div></div></article>`;
-$('#highlights').innerHTML=P.slice(0,3).map(card).join('');
 $('#services-list').innerHTML=P.map(p=>`<button class="tile" data-view="${p.id}">${pic(p)}<b>${esc(p.name)}</b></button>`).join('');
 function catalogue(){$('#catalogue').innerHTML=P.map(card).join('');sync()}
 const waURL=t=>`https://wa.me/${C.phoneIntl.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
@@ -69,7 +68,7 @@ function local(q){
     if(has(q,topic.paint))return {t:`A ${dim[1]} × ${dim[2]} ${u} surface is about ${area.toFixed(1)} m². As a rough guide, one litre of paint covers about 10 m² per coat, so two coats need about ${Math.ceil(area*2/10)} litres. Check the tin, and subtract doors and windows. For a whole room, send each wall's size.`,w:true};
     return {t:`${dim[1]} × ${dim[2]} ${u} is about ${area.toFixed(1)} m² on plan.`+(has(q,topic.tiles)?` A pitched roof has more surface than that, often roughly ${Math.round(area*1.15)} to ${Math.round(area*1.4)} m² before overhangs and waste. Our team should confirm from your drawing or a site measurement.`:' Send this to our team for a quotation.'),w:true}}
   if(has(q,'price|cost|how much|quot|budget|amount'))return {t:'Prices depend on the item, quantity and current stock, so our team confirms them. Tell us what you need and the measurements.',w:true};
-  if(has(q,'where|locat|address|direction|visit|find you|shop|store'))return {t:`Our store is at ${C.address}.`};
+  if(has(q,'where|locat|address|direction|visit|find you|shop|store'))return {t:`Our head office is at ${C.address}. We also have a warehouse at 53 Abati George, Surulere, Lagos, an office at 4 Ndon Edet Street, Calabar, and outlets in Eket and Ikot Ekpene.`};
   if(has(q,'whatsapp|phone|number|call|contact|email|reach'))return {t:`Call or WhatsApp ${C.phoneDisplay}, or email ${C.email}.`,w:true};
   if(has(q,'hour|open|clos|time|sunday|saturday'))return {t:C.hours?`We are open ${C.hours}.`:`I don't have our opening hours yet. Please call ${C.phoneDisplay} before you travel.`,w:true};
   if(has(q,'deliver|transport|ship|install|fix|warrant|guarant'))return {t:"I don't have confirmed details on that. Our team can tell you directly.",w:true};
@@ -80,7 +79,9 @@ function local(q){
   if(has(q,'hi|hello|hey|good (morning|afternoon|evening)'))return {t:'Hello. Ask me about roofing, paints, gutters, floors, or where to find us.'};
   return {t:"I can't answer that one. Our team can.",w:true}}
 const sampleReady=window.claude&&window.claude.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
-const brief=()=>`You are Ask Essieno, the assistant on the website of Essieno Building Mart (Engineering and Consulting Ltd), a building materials supplier at ${C.address}. Phone and WhatsApp: ${C.phoneDisplay}. Email: ${C.email}. Motto: Quality with Sincerity.
+const brief=()=>`You are Ask Essieno, the assistant on the website of Essieno Building Mart (Engineering and Consulting Ltd), a building materials supplier at ${C.address}. Phone and WhatsApp: ${C.phoneDisplay}. Email: ${C.email}.
+Essieno Building Mart is part of Essieno Group, which also has Essieno Properties and Investment Limited (since 2011: real estate investment, land, property management) and Essieno Engineering and Consulting Limited (since 2015: building and civil engineering, project management, consultancy, finishing). Founder: Prince John Asuquo Essien. Locations: head office 90 Obio Imo Street, Uyo; Lagos warehouse, 53 Abati George, Surulere; Calabar office, 4 Ndon Edet Street; outlets in Eket and Ikot Ekpene.
+The Mart also distributes Starberry, Splash and Dulux paints.
 Range: ${P.map(p=>p.name+' ('+p.long+')').join('; ')}.
 Help like an experienced, friendly building-materials adviser. Explain options, compare materials and work out quantity estimates, stating your assumptions and asking for any measurement you need. You do not know prices, stock, brands, opening hours, delivery, installation services or warranties: never invent them, say the team will confirm on WhatsApp or by phone. For structural or safety questions, advise checking with a qualified professional. Reply in the customer's language, in plain text without markdown, usually under 120 words. Gently steer unrelated topics back to building.`;
 async function smart(wait){
@@ -109,7 +110,7 @@ $('#rail-t').onclick=()=>{const o=$('#rail').classList.toggle('open');$('#rail-t
 // Projects
 if(C.projects?.length){$('#work').hidden=false;$('#projects').innerHTML=C.projects.map(p=>`<div class="tile"><div class="pic"><img src="${esc(p.image)}" alt="${esc(p.title)}"></div><b>${esc(p.title)}</b></div>`).join('')}
 // Guided tour
-const steps=[['.hero .acts','Start here: browse products or message us on WhatsApp.'],['.theme','Choose light, dark or your device setting.'],['.topnav,.dock','Move between pages here.'],['#wab','WhatsApp quick questions.'],['#ask','Ask the assistant about materials or estimates.']];
+const steps=[['.hero .acts','Start here: view our gallery.'],['.theme','Choose light, dark or your device setting.'],['.mainmenu','Move between pages here.'],['#wab','WhatsApp quick questions.'],['#ask','Ask the assistant about materials or estimates.']];
 let step=0,lit;const endTour=()=>{lit?.classList.remove('lit');$('#tour').hidden=true};
 function show(){lit?.classList.remove('lit');const[sel,text]=steps[step];lit=$$(sel).find(e=>e.offsetParent!==null||getComputedStyle(e).position==='fixed'&&getComputedStyle(e).display!=='none');lit?.classList.add('lit');if(lit&&sel==='.hero .acts')lit.scrollIntoView({block:'center'});else scrollTo(0,0);
   $('#tour-t').textContent=`${step+1}/${steps.length}  ${text}`;$('#tour-n').textContent=step===steps.length-1?'Done':'Next';$('#tour').hidden=false}

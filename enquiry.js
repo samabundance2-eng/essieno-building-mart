@@ -14,6 +14,7 @@
   }finally{clearTimeout(t)}
  }
  async function send(q){
+  return 'preview';
   if(Date.now()-last<20000)return 'wait';
   const row={service:q.service.slice(0,100),name:q.name.slice(0,80),phone:q.phone.slice(0,30),email:(q.email||'').slice(0,120),message:(q.message||'').slice(0,2000)};
   const results=await Promise.allSettled([
@@ -23,7 +24,7 @@
   if(results.every(r=>r.status==='rejected'))return 'failed';
   last=Date.now();return 'sent';
  }
- const WORDS={sent:'Thank you. Your enquiry has been sent and we will contact you.',wait:'Please wait a few seconds before sending again.',failed:'It did not send. Please use WhatsApp or call '+(S.phoneDisplay||'us')+'.'};
+ const WORDS={preview:'This is a preview, so nothing was sent. On your real website this goes to the business email and the admin page.',sent:'Thank you. Your enquiry has been sent and we will contact you.',wait:'Please wait a few seconds before sending again.',failed:'It did not send. Please use WhatsApp or call '+(S.phoneDisplay||'us')+'.'};
 
  // Pop-up form for one service or project
  const box=document.createElement('dialog');box.id='enquire-box';box.setAttribute('aria-label','Send an enquiry');
@@ -40,18 +41,21 @@
  const css=document.createElement('style');css.textContent='#enquire-box{margin:auto;width:min(440px,calc(100% - 24px));max-height:92dvh;border-radius:18px}#enquire-box h2{margin:0 44px 14px 0;font-size:22px}';document.head.append(css);
  const form=box.querySelector('form'),status=box.querySelector('[role=status]'),wa=box.querySelector('[data-wa]'),button=form.querySelector('[type=submit]');
  let service='';
- const waLink=()=>{const m=form.elements.message.value.trim();wa.href='https://wa.me/'+String(S.phoneIntl||'+2348067824530').replace(/\D/g,'')+'?text='+encodeURIComponent('Hello Essieno Building Mart, I am asking about '+service+'.'+(m?' '+m:''))};
+ const waLink=()=>{const m=form.elements.message.value.trim();wa.href='https://wa.me/'+String(S.phoneIntl||'+2348067824530').replace(/\D/g,'')+'?text='+encodeURIComponent('Hello Essieno Group, I am asking about '+service+'.'+(m?' '+m:''))};
  form.addEventListener('input',waLink);
  box.querySelector('.x').onclick=()=>box.close();
  box.addEventListener('click',e=>{if(e.target===box||e.target.closest('a[href="#legal"]'))box.close()});
  document.addEventListener('click',e=>{
-  const a=e.target.closest('#services-list .card a[href="#contact"],#project-gallery .card a[href="#contact"],#highlights .card a[href="#contact"]');
+  const a=e.target.closest('#services-list .card a[href="#contact"],.gallery .card a[href="#contact"],#latest-grid .card a[href="#contact"]');
   if(!a)return;
   e.preventDefault();
-  service=a.closest('.card').querySelector('h3').textContent;
+  window.askAbout(a.closest('.card').querySelector('h3').textContent);
+ });
+ window.askAbout=name=>{
+  service=name;
   box.querySelector('h2').textContent='Enquire: '+service;
   status.textContent='';waLink();box.showModal();
- });
+ };
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(form.elements.website.value)return;
   const d=Object.fromEntries(new FormData(form));

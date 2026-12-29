@@ -1,7 +1,7 @@
 // Edit business details here. No rebuild needed (zip version).
 window.SITE = {
   updated: 1,
-  projects: [],        // {title, image}. The section stays hidden while empty.
+  projects: [{title:'Project in progress',image:'photos/started.jpg'},{title:'Completed project',image:'photos/completed.jpg'}],        // {title, image}. The section stays hidden while empty.
   phoneDisplay: "0806 782 4530",
   phoneIntl: "+2348067824530",
   whatsappEnabled: true,

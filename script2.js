@@ -1,1 +1,1 @@
-window.IMAGES={"paint":"assets/file05.svg","rain":"assets/file06.svg","tiles": "assets/file07.webp", "paint": "assets/file08.webp", "rain": "assets/file09.webp", "decor": "assets/file10.webp", "increte": "assets/file11.webp"}
+window.IMAGES={"paint":"assets/file05.svg","rain":"assets/file06.svg","tiles": "photos/twin-homes.jpg", "paint": "photos/splash-dulux.jpg", "rain": "assets/file09.webp", "decor": "assets/file10.webp", "increte": "photos/white-duplex.jpg"}
