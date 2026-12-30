@@ -64,7 +64,16 @@ window.CONTENT = /*DATA*/{
    "id": "service-my6q4v5f"
   }
  ],
- "projects": []
+ "projects": [
+  {
+   "title": "Victor Attah international airport Aviation estate",
+   "description": "COMPLETED PROJECT",
+   "long": "",
+   "image": "uploads/project-1798639665689.jpg",
+   "show": true,
+   "id": "project-mya7ma57"
+  }
+ ]
 }/*END*/;
 (()=>{
  const c=window.CONTENT,S=window.SITE;
