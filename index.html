@@ -1965,6 +1965,7 @@ fetch(U+'/rest/v1/site_content?id=eq.1&select=data',{headers:{apikey:K}}).then(r
 const swap=e=>{const s=e.getAttribute('src');if(!s||s===e.dataset.now)return;const k=key(s);if(im[k]){e.dataset.now=im[k];e.src=im[k]}};
 const bg=()=>[document.documentElement,...document.querySelectorAll('[style*="--"]')].forEach(e=>['--hero','--banner','--photo'].forEach(v=>{const raw=e===document.documentElement?getComputedStyle(e).getPropertyValue(v):e.style.getPropertyValue(v),m=raw.trim().match(/^url\(["']?(.*?)["']?\)$/);if(m&&im[key(m[1])])e.style.setProperty(v,'url("'+im[key(m[1])]+'")')}));
 let wait;const all=()=>{wait=0;document.querySelectorAll('img').forEach(swap);bg()};all();
+if(d.video){const v=document.querySelector('.reel video');if(v){v.src=d.video;v.play().catch(()=>{})}}
 new MutationObserver(()=>{wait||=requestAnimationFrame(all)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','style']});
 document.querySelectorAll('style').forEach(s=>{let hit;const t=s.textContent.replace(/data:image\/[\w+]+;base64,[A-Za-z0-9+\/=]+/g,u=>im[key(u)]?(hit=1,im[key(u)]):u);if(hit)s.textContent=t});
 const c=d.colors;if(c){const v=`{--accent:${c.accent}!important;--bg:${c.bg}!important;--ink:${c.ink}!important}`,f=`{background:${c.footer}!important}`,s=document.createElement('style');s.textContent=`:root[data-theme=light]${v}:root[data-theme=light] .site-footer${f}@media(prefers-color-scheme:light){:root:not([data-theme=dark])${v}:root:not([data-theme=dark]) .site-footer${f}}`;document.head.append(s)}
