@@ -1031,7 +1031,7 @@ window.SITE = {
   formEndpoint: "",
   hours: "",            // e.g. "Mon–Sat, 8am–6pm". Hidden while empty.
   // URL of your deployed chat-worker.js. While empty, the built-in assistant answers.
-  chatEndpoint: "https://icbjzjglbtrqeropqouz.supabase.co/functions/v1/chat",
+  chatEndpoint: "",
   // Add show:false to hide a product. To add one, give it an image path.
   products: [
     {id:"tiles", name:"Stone-coated roofs", short:"Durable, lightweight roofing.", long:"Stone-coated roof tiles. Tell us your roof size and preferred colour and we will advise what is available."},
@@ -1204,6 +1204,26 @@ function local(q){
   if(has(q,'hour|open|clos|deliver|install|warrant'))return tell(`I don't have confirmed details on that. Please call ${C.phoneDisplay}.`);
   if(has(q,'thank'))return tell('You are welcome.',false);
   return tell('Essieno Group has three sectors: Properties & Investment, Engineering & Consulting, and Building Mart. Which one can I help you with?',false)}
+// Free assistant: no paid service. Fixes spelling, remembers the sector, searches the whole website.
+const VOCAB='property properties land house estate invest engineering construction building consultancy drainage road project roofing paint gutter flooring cement block brick timber steel price location address contact phone email founder history leadership career branch service company sector about start'.split(' ');
+const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x===y.slice(1)||x.slice(1)===y||(x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2))};
+const fix=q=>q.replace(/[a-z]{4,}/gi,w=>{const l=w.toLowerCase();return VOCAB.includes(l)?l:VOCAB.find(v=>near(l,v)&&(v.length>4||[...l].sort().join()===[...v].sort().join()))||w});
+const SECTOR={properties:'propert|real estate|land|invest|estate|rent|plot|buy a house|sell my',engineering:'engineer|construct|build (a|my)|consult|drainage|road|paving|project|civil|foundation',services:'material|mart|paint|roof|gutter|floor|cement|block|brick|timber|steel|dulux|splash|starberry|increte|decor'};
+const NEXT={properties:'To start, tell our team whether you are buying, selling or investing, the town, the kind of property and your budget range. They will then arrange the discussion or an inspection.',engineering:'To start, tell our team what you want built, the location, the size, whether you have drawings and when you hope to begin. They will advise on a site visit and quotation.',services:'To order, tell our team the items, quantities or measurements and the delivery town. They will confirm stock and price.'};
+let sector=null;
+const STOP=new Set('what when where which that this with have your about does will would could there their them from tell more please know want need like much many essieno group'.split(' '));
+function search(q){const words=(q.toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!STOP.has(w)).map(w=>w.replace(/(ing|es|s)$/,''));if(!words.length)return null;
+  let best=null,top=0;document.querySelectorAll('[data-page]:not([data-page=admin]):not([data-page=sitemap]) :is(p,li)').forEach(el=>{const t=el.textContent.trim();if(t.length<40||t.length>600)return;const c=(el.closest('[data-page]').dataset.page+' '+(el.parentElement.querySelector('h2,h3,h4')?.textContent||'')+' '+t).toLowerCase(),n=words.filter(w=>c.includes(w)).length;if(n>top){top=n;best=t}});
+  return top>=Math.min(2,words.length)?best:null}
+function smartLocal(raw){const q=fix(raw),found=Object.keys(SECTOR).find(k=>has(q,SECTOR[k]));if(found)sector=found;
+  if(/\b(how (do|can) i (start|begin|order|proceed|go about)|next step|get started)\b/i.test(q))return {t:sector?NEXT[sector]:'Which do you need: property, engineering and construction, or building materials?',w:!!sector};
+  if(has(q,'what (do|does) (you|essieno)|about (you|essieno|the (company|group))|sectors|companies|who are you|everything|all your services'))return {t:'Essieno Group works in three sectors.\n\n1. Properties & Investment (since 2011): real estate investment and development, buying and marketing property, and property management.\n\n2. Engineering & Consulting (since 2015): building and civil construction, consultancy, infrastructure, project management and finishing.\n\n3. Building Mart: paints, roofing, gutters, flooring and building materials.\n\nWhich would you like to know more about?'};
+  if(has(q,'history|how long|when (was|did)|established'))return {t:'Essieno Properties and Investment Limited, the Group’s pioneering company, was established in 2011. Essieno Engineering and Consulting Limited followed in 2015, and Essieno Building Mart handles building materials. You can read more on the History page.'};
+  if(/^(yes|ok(ay)?|tell me more|more|explain|go on)\b/i.test(q.trim())&&sector)return {t:NEXT[sector],w:true};
+  const out=local(q);
+  if(!/which one can I help/.test(out.t)){const k={'Essieno Properties':'properties','Essieno Engineering':'engineering','Essieno Building':'services'}[out.t.split(' ').slice(0,2).join(' ')];if(k)sector=k}
+  if(/which one can I help/.test(out.t)){const hit=search(q);if(hit)return {t:hit,w:true}}
+  return out}
 const sampleReady=window.claude&&window.claude.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
 const brief=()=>`You are Ask Essieno, the assistant for all of Essieno Group.
 Essieno Group has three sectors. Founder: Prince John Asuquo Essien.
@@ -1221,7 +1241,7 @@ async function smart(wait){
 async function ask(q){q=q.trim();if(!q||busy)return;busy=true;say('me',q);history.push({role:'user',content:q});const wait=say('bot','Thinking…');let out,failed;
   if(C.chatEndpoint){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);const r=await fetch(C.chatEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-10)}),signal:c.signal});clearTimeout(t);const j=await r.json();if(r.ok&&j.reply)out={t:j.reply}}catch{}}
   if(!out)try{out=await smart(wait)}catch(e){failed=true}
-  if(!out){out=local(q);if(failed)out={t:'The AI is unavailable right now, so here is a basic answer.\n\n'+out.t,w:out.w}}
+  if(!out){out=smartLocal(q);if(failed)out={t:'The AI is unavailable right now, so here is a basic answer.\n\n'+out.t,w:out.w}}
   wait.remove();say('bot',out.t,out.w?'Hello Essieno Group, my question: '+q:null);history.push({role:'assistant',content:out.t});busy=false}
 const toggle=open=>{$('#chat').hidden=!open;$('#ask').setAttribute('aria-expanded',open);if(open){waOpen(false);if(!log.children.length)say('bot','Hello, I am the Essieno assistant. I can help with properties, engineering and construction, or building materials.');if(innerWidth>860)$('#chat-i').focus()}};
 $('#ask').onclick=()=>{waOpen(false);toggle($('#chat').hidden)};$('#chat-x').onclick=()=>toggle(false);
